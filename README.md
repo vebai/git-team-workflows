@@ -12,6 +12,35 @@ The examples are designed for practice. **Do not run history-changing exercises 
 
 **Kindle eBook:** [Amazon UK](https://www.amazon.co.uk/dp/B0HDW16XG3) · [Amazon US](https://www.amazon.com/dp/B0HDW16XG3) · [Amazon India](https://www.amazon.in/dp/B0HDW16XG3)
 
+**Quick navigation:** [Getting started](#how-to-use-this-repository) · [Where commands run](#where-to-run-commands) · [Chapter exercises](#chapter-exercises) · [Validation](#verify-the-repository) · [Cleanup](docs/CLEANUP.md)
+
+## What you will build and practise
+
+- Create a clean Git project and inspect the staging area, branch and commit history.
+- Collaborate through a hosted practice remote, PR/MR, review feedback and fast-forward synchronisation.
+- Compare merge and rebase; diagnose conflicts and recover lost commits in separate, disposable repositories.
+- Practise annotated release tags, server-side branch rules and CI evidence, then complete a branch-to-release workflow.
+
+## From a local change to a reviewed release
+
+```mermaid
+flowchart LR
+    accTitle: Git team workflow
+    accDescr: A developer starts from main, creates a feature branch, commits and pushes changes, opens a pull request, responds to review and checks, merges into main, then tags the chosen release commit.
+    A[Main] --> B[Feature branch]
+    B --> C[Stage and commit]
+    C --> D[Push branch]
+    D --> E[Pull request or merge request]
+    E --> F[Review and checks]
+    F -->|Changes needed| C
+    F -->|Requirements met| G[Merge into main]
+    G --> H[Optional release tag]
+```
+
+*Local commits remain local until pushed. A hosted review/check is different from a local commit, and a release tag is not a deployment.*
+
+The book is self-contained; use the exact chapter guide for its starting state and the companion files for convenient practice. Inspect → Change → Verify: record the actual state before and after every Git operation.
+
 ## How to use this repository
 
 **1. Prepare Git.** Follow [Setup and prerequisites](docs/SETUP.md) to install Git, configure your commit identity and check your tools.
@@ -19,7 +48,9 @@ The examples are designed for practice. **Do not run history-changing exercises 
 **2. Get the example files.** In your terminal, run:
 
 ```bash
+# Download the companion files; this clone is a reference, not the exercise project.
 git clone https://github.com/vebai/git-team-workflows.git
+# Change working directory to git-team-workflows.
 cd git-team-workflows
 ```
 
@@ -30,6 +61,18 @@ cd git-team-workflows
 **5. Clean up only your practice work.** See [Cleanup](docs/CLEANUP.md) when finished. Keep the downloaded companion materials separate from experiments involving commits, reset, rebase, recovery, tags or remote pushes.
 
 > **Where to type commands:** `git clone` above downloads this resource repository. A chapter command beginning with `cd ~` starts the exercise in your home directory; commands that refer to a project file must be run inside that project's directory. Use `git status` and `git remote -v` to confirm your location and destination before changing shared history.
+
+## Where to run commands
+
+| Location | When to use it |
+|---|---|
+| Local Bash-compatible terminal (macOS/Linux or Git Bash on Windows) | All Git CLI commands; use the chapter's stated directory. |
+| `git-team-workflows/` companion clone | Read/copy example files, run optional helpers and repository validation. Never perform destructive history drills here. |
+| Separate practice repository | Chapters 1–2 use `~/git-practice`; Chapters 3–4 use `~/remote-practice`; Chapters 5–7 use their own disposable directories; Chapter 10 uses `~/git-team-final`. |
+| GitHub/GitLab browser interface | Create disposable hosted repositories, inspect review/branch policy, open and merge PRs/MRs. |
+| CI runner | Only the optional workflow copied into a practice repository runs there. It checks files and whitespace, not deployment. |
+
+Run commands individually; copy complete here-documents as one block. `git status`, `git rev-parse --show-toplevel` and `git remote -v` establish the intended worktree and push destination. Commit IDs, paths and names vary. Do not insert actual credentials into example files, URLs or the terminal command history.
 
 ## Chapter exercises
 
@@ -59,13 +102,28 @@ git-team-workflows/
 ├── scripts/
 │   ├── new-practice-repo.sh  # Creates a separate starter repository
 │   └── inspect-practice.sh   # Shows the state of a practice repository
+├── tests/                    # Offline checks and isolated local Git exercises
 └── docs/
     ├── SETUP.md              # Install and prepare Git
     ├── TROUBLESHOOTING.md    # Diagnose common problems
-    └── CLEANUP.md            # Safely finish practice exercises
+    ├── CLEANUP.md            # Safely finish practice exercises
+    └── VALIDATION.md         # Static and local validation coverage
 ```
 
 The starter-project helper is **optional**: it creates a repository with an initial commit, whereas some chapter exercises deliberately begin with an empty repository. Follow the chapter's required starting state first.
+
+## Verify the repository
+
+From the cloned companion repository's root, in your local terminal:
+
+```bash
+# Check repository links, shell syntax and required companion files without changing Git history.
+bash tests/validate-files.sh
+# Exercise isolated local Git scenarios using a temporary directory and local-only remote.
+bash tests/validate-local.sh
+```
+
+The first checks files and syntax; the second exercises local Git operations with temporary repositories and a local bare remote. It does not push to GitHub/GitLab, alter your Git configuration, change real branches or test hosted permissions. See [Validation guide](docs/VALIDATION.md) for coverage and manual verification boundaries.
 
 ## Help and safe practice
 
