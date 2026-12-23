@@ -21,23 +21,11 @@ The examples are designed for practice. **Do not run history-changing exercises 
 - Compare merge and rebase; diagnose conflicts and recover lost commits in separate, disposable repositories.
 - Practise annotated release tags, server-side branch rules and CI evidence, then complete a branch-to-release workflow.
 
-## From a local change to a reviewed release
+## From a feature branch to a reviewed change
 
-```mermaid
-flowchart LR
-    accTitle: Git team workflow
-    accDescr: A developer starts from main, creates a feature branch, commits and pushes changes, opens a pull request, responds to review and checks, merges into main, then tags the chosen release commit.
-    A[Main] --> B[Feature branch]
-    B --> C[Stage and commit]
-    C --> D[Push branch]
-    D --> E[Pull request or merge request]
-    E --> F[Review and checks]
-    F -->|Changes needed| C
-    F -->|Requirements met| G[Merge into main]
-    G --> H[Optional release tag]
-```
+![Pull request and team review workflow: commit changes on a feature branch, push it, open a pull or merge request, review and run checks, then merge into main only when requirements are satisfied. If changes are requested, edit, inspect, commit and push to the same branch.](docs/images/git-team-review-workflow.png)
 
-*Local commits remain local until pushed. A hosted review/check is different from a local commit, and a release tag is not a deployment.*
+*Figure 4.1 from Git Team Workflows by Victor Ebai. Review and verification are central to the team workflow. After integration, verify main and optionally tag the intended release commit; a tag is not a deployment.*
 
 The book is self-contained; use the exact chapter guide for its starting state and the companion files for convenient practice. Inspect → Change → Verify: record the actual state before and after every Git operation.
 
